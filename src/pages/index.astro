@@ -1,11 +1,1102 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
+import clinicLogo from '../assets/Calero & Navarro.png';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER ?? '';
+const whatsappText = encodeURIComponent('Hola, quiero reservar un turno dental.');
+const whatsappUrl = whatsappNumber
+	? `https://wa.me/${whatsappNumber}?text=${whatsappText}`
+	: null;
+
+const socialLinks = [
+	{ label: 'Instagram', href: import.meta.env.PUBLIC_INSTAGRAM_URL ?? '' },
+	{ label: 'Facebook', href: import.meta.env.PUBLIC_FACEBOOK_URL ?? '' },
+	{ label: 'TikTok', href: import.meta.env.PUBLIC_TIKTOK_URL ?? '' },
+].filter((item) => item.href);
+
+const clinicAddress = import.meta.env.PUBLIC_CLINIC_ADDRESS ?? '';
+const clinicHours = import.meta.env.PUBLIC_CLINIC_HOURS ?? '';
+const googleMapsUrl = import.meta.env.PUBLIC_GOOGLE_MAPS_URL ?? '';
+const googleMapsEmbedUrl = import.meta.env.PUBLIC_GOOGLE_MAPS_EMBED_URL ?? '';
+
+const featuredServices = [
+	{
+		title: 'Diseño de sonrisa',
+		description:
+			'Planificación estética personalizada para armonizar proporciones, color y forma.',
+	},
+	{
+		title: 'Blanqueamiento dental',
+		description:
+			'Protocolos seguros para mejorar luminosidad y mantener un resultado natural.',
+	},
+	{
+		title: 'Carillas y rehabilitación',
+		description:
+			'Soluciones funcionales y estéticas pensadas para durabilidad y confianza.',
+	},
+	{
+		title: 'Odontología integral',
+		description:
+			'Seguimiento clínico completo con enfoque preventivo, restaurador y estético.',
+	},
+];
+
+const reasons = [
+	'Atención personalizada desde el primer mensaje',
+	'Agenda organizada y solo con cita previa',
+	'Imagen clínica moderna, cálida y profesional',
+	'Protocolos de higiene y diagnóstico claro',
+];
+
+const processSteps = [
+	{
+		title: 'Escribís por WhatsApp',
+		description: 'Nos contás qué necesitás y te orientamos según tu caso.',
+	},
+	{
+		title: 'Coordinamos tu cita',
+		description: 'Te proponemos horario disponible y dejamos tu visita confirmada.',
+	},
+	{
+		title: 'Vivís una atención cuidada',
+		description: 'Ingresás a un consultorio preparado para una experiencia clara y tranquila.',
+	},
+];
 ---
 
 <Layout>
-	<Welcome />
+	<div class="page-shell">
+		<header class="site-header">
+			<div class="container nav-row">
+				<a class="brand" href="#top" aria-label="Calero y Navarro">
+					<img src={clinicLogo.src} alt="Calero y Navarro Odontología Integral" />
+				</a>
+
+				<div class="nav-actions">
+					{
+						socialLinks.length > 0 && (
+							<div class="social-pills">
+								{socialLinks.map((social) => (
+									<a href={social.href} target="_blank" rel="noopener">{social.label}</a>
+								))}
+							</div>
+						)
+					}
+					{
+						whatsappUrl ? (
+							<a
+								class="btn btn-primary"
+								href={whatsappUrl}
+								target="_blank"
+								rel="noopener"
+								onclick="window.dataLayer && window.dataLayer.push({ event: 'click_whatsapp' });"
+							>
+								Agendar cita
+							</a>
+						) : (
+							<span class="btn btn-disabled" aria-disabled="true">WhatsApp pendiente</span>
+						)
+					}
+				</div>
+			</div>
+		</header>
+
+		<main id="top">
+			<section class="hero-section">
+				<div class="hero-glow hero-glow-left"></div>
+				<div class="hero-glow hero-glow-right"></div>
+				<div class="container hero-grid">
+					<div class="hero-copy">
+						<p class="eyebrow">Odontología integral con enfoque estético</p>
+						<h1>Una clínica dental moderna, confiable y diseñada para convertir visitas en citas.</h1>
+						<p class="hero-text">
+							Rediseñé la landing para que se sienta realmente dental: más limpia, más
+							profesional y mucho más actual. La experiencia ahora comunica cuidado,
+							tecnología, cercanía y confianza desde el primer vistazo.
+						</p>
+
+						<div class="hero-actions">
+							{
+								whatsappUrl ? (
+									<a
+										class="btn btn-primary btn-large"
+										href={whatsappUrl}
+										target="_blank"
+										rel="noopener"
+										onclick="window.dataLayer && window.dataLayer.push({ event: 'click_whatsapp' });"
+									>
+										Reservar por WhatsApp
+									</a>
+								) : (
+									<span class="btn btn-disabled btn-large" aria-disabled="true">
+										Configura PUBLIC_WHATSAPP_NUMBER
+									</span>
+								)
+							}
+							<a class="btn btn-secondary btn-large" href="#servicios">Ver tratamientos</a>
+						</div>
+
+						<div class="hero-notes">
+							<div>
+								<strong>Agenda privada</strong>
+								<span>Atención exclusivamente con cita previa</span>
+							</div>
+							<div>
+								<strong>Respuesta rápida</strong>
+								<span>Ideal para una captación directa por WhatsApp</span>
+							</div>
+							<div>
+								<strong>Imagen clínica</strong>
+								<span>Paleta fresca, moderna y más alineada al sector dental</span>
+							</div>
+						</div>
+					</div>
+
+					<div class="hero-stack">
+						<div class="hero-card hero-card-main">
+							<div class="card-chip">Clínica dental</div>
+							<h2>Tu sonrisa merece una experiencia clínica clara, moderna y bien presentada.</h2>
+							<p>
+								El nuevo diseño prioriza limpieza visual, confianza médica y llamados a la acción
+								muy visibles, que es justo lo que hoy están haciendo muchas landing pages del
+								rubro salud y estética.
+							</p>
+							<ul class="reason-list">
+								{reasons.map((reason) => (
+									<li>{reason}</li>
+								))}
+							</ul>
+						</div>
+
+						<div class="hero-card hero-card-info">
+							<p class="label">Información rápida</p>
+							<div class="info-grid">
+								<div>
+									<span>Dirección</span>
+									<strong>{clinicAddress || 'Pendiente de configurar'}</strong>
+								</div>
+								<div>
+									<span>Horario</span>
+									<strong>{clinicHours || 'Pendiente de configurar'}</strong>
+								</div>
+							</div>
+							{
+								googleMapsUrl && (
+									<a class="text-link" href={googleMapsUrl} target="_blank" rel="noopener">
+										Ver ubicación
+									</a>
+								)
+							}
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="stats-section">
+				<div class="container stats-grid">
+					<div class="stat-card">
+						<span>01</span>
+						<strong>Diseño orientado a confianza</strong>
+						<p>Más blanco, más aire visual, menos ruido y más percepción clínica.</p>
+					</div>
+					<div class="stat-card">
+						<span>02</span>
+						<strong>CTA visibles y limpios</strong>
+						<p>La reserva por WhatsApp ahora domina la jerarquía de la página.</p>
+					</div>
+					<div class="stat-card">
+						<span>03</span>
+						<strong>Marca integrada</strong>
+						<p>El logo real del consultorio lidera el sistema visual.</p>
+					</div>
+				</div>
+			</section>
+
+			<section class="services-section" id="servicios">
+				<div class="container">
+					<div class="section-heading">
+						<p class="eyebrow eyebrow-dark">Tratamientos</p>
+						<h2>Servicios presentados como una clínica actual, no como una plantilla genérica.</h2>
+						<p>
+							La composición está pensada para transmitir orden, especialización y una promesa
+							de atención integral.
+						</p>
+					</div>
+
+					<div class="services-grid">
+						{featuredServices.map((service, index) => (
+							<article class="service-card">
+								<div class="service-top">
+									<span class="service-number">0{index + 1}</span>
+									<div class="service-icon" aria-hidden="true"></div>
+								</div>
+								<h3>{service.title}</h3>
+								<p>{service.description}</p>
+							</article>
+						))}
+					</div>
+				</div>
+			</section>
+
+			<section class="highlight-section">
+				<div class="container highlight-grid">
+					<div class="highlight-panel">
+						<p class="eyebrow eyebrow-dark">Por qué funciona mejor</p>
+						<h2>La página ahora se siente más cercana a las landings dentales modernas que se están usando hoy.</h2>
+						<p>
+							Hice el diseño más luminoso, tecnológico y profesional. Cambié la dirección visual
+							hacia una clínica dental actual: superficies blancas, acentos aqua, bloques suaves,
+							tarjetas flotantes y una experiencia más confiable para pacientes nuevos.
+						</p>
+					</div>
+
+					<div class="benefit-stack">
+						<div class="benefit-card">
+							<strong>Más moderna</strong>
+							<p>Interfaz más limpia, más aire visual y una grilla más contemporánea.</p>
+						</div>
+						<div class="benefit-card">
+							<strong>Más dental</strong>
+							<p>Color, ritmo y tono diseñados para salud, cuidado y estética dental.</p>
+						</div>
+						<div class="benefit-card">
+							<strong>Más útil</strong>
+							<p>La información práctica y el CTA principal aparecen antes y con menos fricción.</p>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="process-section">
+				<div class="container">
+					<div class="section-heading section-heading-left">
+						<p class="eyebrow eyebrow-dark">Proceso</p>
+						<h2>Una ruta simple para reservar sin fricción.</h2>
+					</div>
+
+					<div class="process-grid">
+						{processSteps.map((step, index) => (
+							<div class="process-card">
+								<span class="process-index">Paso {index + 1}</span>
+								<h3>{step.title}</h3>
+								<p>{step.description}</p>
+							</div>
+						))}
+					</div>
+				</div>
+			</section>
+
+			<section class="contact-section">
+				<div class="container contact-grid">
+					<div class="contact-card">
+						<p class="eyebrow eyebrow-dark">Información práctica</p>
+						<h3>Visítanos con cita previa</h3>
+						<p>{clinicAddress || 'Dirección pendiente de configurar.'}</p>
+						<p>{clinicHours || 'Horarios pendientes de configurar.'}</p>
+						<p>Reservas por WhatsApp para una atención más ordenada y personalizada.</p>
+						{
+							googleMapsUrl && (
+								<a class="text-link" href={googleMapsUrl} target="_blank" rel="noopener">
+									Abrir Google Maps
+								</a>
+							)
+						}
+					</div>
+
+					<div class="contact-card contact-card-accent">
+						<p class="eyebrow">Agenda tu valoración</p>
+						<h3>El nuevo diseño ya empuja mucho mejor hacia la cita.</h3>
+						<p>
+							Si completas las variables públicas del proyecto, la landing queda lista para usar
+							con datos reales del consultorio.
+						</p>
+						{
+							whatsappUrl ? (
+								<a
+									class="btn btn-primary btn-full"
+									href={whatsappUrl}
+									target="_blank"
+									rel="noopener"
+									onclick="window.dataLayer && window.dataLayer.push({ event: 'click_whatsapp' });"
+								>
+									Escribir por WhatsApp
+								</a>
+							) : (
+								<span class="btn btn-disabled btn-full" aria-disabled="true">
+									Activa el WhatsApp del sitio
+								</span>
+							)
+						}
+					</div>
+				</div>
+			</section>
+
+			<section class="map-section">
+				<div class="container">
+					{
+						googleMapsEmbedUrl ? (
+							<iframe
+								class="map-frame"
+								src={googleMapsEmbedUrl}
+								title="Ubicación de la clínica en Google Maps"
+								style="border:0;"
+								allowfullscreen
+								loading="lazy"
+								referrerpolicy="no-referrer-when-downgrade"
+							></iframe>
+						) : (
+							<div class="map-placeholder">
+								<p>Mapa pendiente de configurar.</p>
+								<p>Agregá <code>PUBLIC_GOOGLE_MAPS_EMBED_URL</code> para mostrar la ubicación.</p>
+							</div>
+						)
+					}
+				</div>
+			</section>
+		</main>
+	</div>
 </Layout>
+
+<style is:global>
+	:root {
+		--bg: #f5fbfd;
+		--bg-alt: #eef8fb;
+		--surface: rgba(255, 255, 255, 0.9);
+		--surface-strong: #ffffff;
+		--text: #123245;
+		--muted: #5e7c8d;
+		--line: rgba(24, 82, 111, 0.12);
+		--primary: #19b7c7;
+		--primary-dark: #0f8fa0;
+		--accent: #b7f1f4;
+		--deep: #0f2634;
+		--shadow: 0 28px 60px rgba(25, 91, 117, 0.12);
+		--radius-xl: 34px;
+		--radius-lg: 24px;
+		--radius-md: 18px;
+	}
+
+	html,
+	body {
+		margin: 0;
+		background:
+			radial-gradient(circle at top left, rgba(183, 241, 244, 0.8), transparent 26%),
+			radial-gradient(circle at right top, rgba(25, 183, 199, 0.1), transparent 24%),
+			linear-gradient(180deg, #f8fdff 0%, #eef8fb 100%);
+		color: var(--text);
+		font-family: Aptos, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+	}
+
+	body {
+		min-height: 100vh;
+	}
+
+	a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.container {
+		width: min(1180px, calc(100vw - 40px));
+		margin: 0 auto;
+	}
+
+	.page-shell {
+		overflow: clip;
+	}
+
+	.site-header {
+		position: sticky;
+		top: 0;
+		z-index: 20;
+		backdrop-filter: blur(16px);
+		background: rgba(248, 253, 255, 0.78);
+		border-bottom: 1px solid rgba(24, 82, 111, 0.08);
+	}
+
+	.nav-row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 20px;
+		padding: 7px 0;
+	}
+
+	.brand img {
+		display: block;
+		width: auto;
+		height: 122px;
+		margin: -30px 0 -30px;
+	}
+
+	.nav-actions {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+	}
+
+	.brand {
+		display: flex;
+		align-items: center;
+		height: 50px;
+		overflow: hidden;
+	}
+
+	.social-pills {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+	}
+
+	.social-pills a {
+		padding: 7px 11px;
+		border-radius: 999px;
+		border: 1px solid var(--line);
+		background: rgba(255, 255, 255, 0.8);
+		font-size: 0.82rem;
+		font-weight: 600;
+		color: var(--muted);
+	}
+
+	.hero-section {
+		position: relative;
+		padding: 10px 0 44px;
+	}
+
+	.hero-glow {
+		position: absolute;
+		width: 420px;
+		height: 420px;
+		border-radius: 50%;
+		filter: blur(28px);
+		opacity: 0.55;
+		pointer-events: none;
+	}
+
+	.hero-glow-left {
+		top: -110px;
+		left: -110px;
+		background: rgba(183, 241, 244, 0.9);
+	}
+
+	.hero-glow-right {
+		right: -140px;
+		top: 60px;
+		background: rgba(25, 183, 199, 0.16);
+	}
+
+	.hero-grid {
+		position: relative;
+		z-index: 1;
+		display: grid;
+		grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+		gap: 28px;
+		align-items: center;
+	}
+
+	.eyebrow {
+		margin: 0 0 14px;
+		font-size: 0.78rem;
+		font-weight: 800;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+		color: var(--primary-dark);
+	}
+
+	.eyebrow-dark {
+		color: var(--primary-dark);
+	}
+
+	h1,
+	h2,
+	h3,
+	strong {
+		margin: 0;
+		letter-spacing: -0.03em;
+	}
+
+	h1 {
+		max-width: 11ch;
+		font-size: clamp(2.8rem, 6vw, 4.8rem);
+		line-height: 1.01;
+	}
+
+	h2 {
+		font-size: clamp(2rem, 3.8vw, 3.5rem);
+		line-height: 1;
+	}
+
+	h3 {
+		font-size: clamp(1.35rem, 2.3vw, 1.9rem);
+		line-height: 1.1;
+	}
+
+	.hero-text,
+	.section-heading p,
+	.highlight-panel p,
+	.service-card p,
+	.process-card p,
+	.contact-card p,
+	.reason-list li,
+	.stat-card p {
+		font-size: 1.02rem;
+		line-height: 1.7;
+		color: var(--muted);
+	}
+
+	.hero-text {
+		max-width: 58ch;
+		margin-top: 22px;
+	}
+
+	.hero-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 14px;
+		margin-top: 28px;
+	}
+
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 42px;
+		padding: 0 18px;
+		border-radius: 999px;
+		font-size: 0.86rem;
+		font-weight: 800;
+		transition:
+			transform 0.18s ease,
+			box-shadow 0.18s ease,
+			background-color 0.18s ease;
+	}
+
+	.btn:hover {
+		transform: translateY(-2px);
+	}
+
+	.btn:focus-visible,
+	.social-pills a:focus-visible,
+	.text-link:focus-visible {
+		outline: 3px solid rgba(25, 183, 199, 0.25);
+		outline-offset: 3px;
+	}
+
+	.btn-primary {
+		background: linear-gradient(135deg, var(--primary), #5bd3df);
+		color: #fff;
+		box-shadow: 0 18px 32px rgba(25, 183, 199, 0.24);
+	}
+
+	.btn-secondary {
+		background: rgba(255, 255, 255, 0.72);
+		border: 1px solid var(--line);
+		color: var(--deep);
+	}
+
+	.btn-disabled {
+		background: rgba(24, 82, 111, 0.08);
+		color: var(--muted);
+		cursor: not-allowed;
+	}
+
+	.btn-large {
+		min-height: 48px;
+		padding-inline: 22px;
+	}
+
+	.btn-full {
+		width: 100%;
+	}
+
+	.hero-notes {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 14px;
+		margin-top: 30px;
+	}
+
+	.hero-notes div,
+	.hero-card,
+	.stat-card,
+	.service-card,
+	.highlight-panel,
+	.benefit-card,
+	.process-card,
+	.contact-card,
+	.map-placeholder,
+	.map-frame {
+		box-shadow: var(--shadow);
+	}
+
+	.hero-notes div {
+		padding: 18px;
+		border-radius: var(--radius-md);
+		background: rgba(255, 255, 255, 0.62);
+		border: 1px solid rgba(255, 255, 255, 0.74);
+		backdrop-filter: blur(16px);
+	}
+
+	.hero-notes strong {
+		display: block;
+		margin-bottom: 8px;
+		font-size: 1rem;
+		color: var(--deep);
+	}
+
+	.hero-notes span {
+		font-size: 0.92rem;
+		line-height: 1.5;
+		color: var(--muted);
+	}
+
+	.hero-stack {
+		display: grid;
+		gap: 18px;
+	}
+
+	.hero-card {
+		padding: 28px;
+		border-radius: var(--radius-xl);
+		background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(244, 251, 253, 0.92));
+		border: 1px solid rgba(24, 82, 111, 0.08);
+	}
+
+	.hero-card-main {
+		position: relative;
+		overflow: hidden;
+	}
+
+	.hero-card-main::after {
+		content: '';
+		position: absolute;
+		inset: auto -70px -90px auto;
+		width: 220px;
+		height: 220px;
+		border-radius: 50%;
+		background: radial-gradient(circle, rgba(183, 241, 244, 0.92), transparent 65%);
+	}
+
+	.card-chip,
+	.label,
+	.service-number,
+	.process-index,
+	.stat-card span {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: 999px;
+		font-size: 0.78rem;
+		font-weight: 800;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.card-chip {
+		padding: 10px 14px;
+		background: rgba(25, 183, 199, 0.12);
+		color: var(--primary-dark);
+	}
+
+	.hero-card h2 {
+		margin-top: 18px;
+		font-size: clamp(1.8rem, 3vw, 2.6rem);
+	}
+
+	.hero-card p {
+		margin-top: 14px;
+		line-height: 1.7;
+		color: var(--muted);
+	}
+
+	.reason-list {
+		display: grid;
+		gap: 12px;
+		margin: 22px 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.reason-list li {
+		position: relative;
+		padding-left: 26px;
+	}
+
+	.reason-list li::before {
+		content: '';
+		position: absolute;
+		top: 9px;
+		left: 0;
+		width: 10px;
+		height: 10px;
+		border-radius: 50%;
+		background: var(--primary);
+	}
+
+	.hero-card-info {
+		background: linear-gradient(135deg, #0d3443, #143f50);
+		color: #fff;
+	}
+
+	.hero-card-info .label {
+		color: rgba(255, 255, 255, 0.74);
+	}
+
+	.info-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 14px;
+		margin-top: 18px;
+	}
+
+	.info-grid div {
+		padding: 18px;
+		border-radius: 18px;
+		background: rgba(255, 255, 255, 0.08);
+	}
+
+	.info-grid span {
+		display: block;
+		margin-bottom: 8px;
+		font-size: 0.78rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: rgba(255, 255, 255, 0.7);
+	}
+
+	.info-grid strong {
+		font-size: 1rem;
+		line-height: 1.4;
+		color: #fff;
+	}
+
+	.text-link {
+		display: inline-flex;
+		margin-top: 18px;
+		font-weight: 800;
+		color: var(--primary-dark);
+	}
+
+	.hero-card-info .text-link {
+		color: #8ce7ee;
+	}
+
+	main section {
+		padding: 86px 0;
+	}
+
+	.stats-section {
+		padding-top: 12px;
+	}
+
+	.stats-grid,
+	.services-grid,
+	.highlight-grid,
+	.process-grid,
+	.contact-grid {
+		display: grid;
+		gap: 20px;
+	}
+
+	.stats-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.stat-card {
+		padding: 24px;
+		border-radius: var(--radius-lg);
+		background: rgba(255, 255, 255, 0.82);
+		border: 1px solid rgba(24, 82, 111, 0.08);
+	}
+
+	.stat-card span {
+		width: fit-content;
+		padding: 8px 12px;
+		background: rgba(25, 183, 199, 0.1);
+		color: var(--primary-dark);
+	}
+
+	.stat-card strong {
+		display: block;
+		margin-top: 16px;
+		font-size: 1.2rem;
+		color: var(--deep);
+	}
+
+	.stat-card p {
+		margin: 10px 0 0;
+	}
+
+	.section-heading {
+		max-width: 760px;
+		margin: 0 auto 34px;
+		text-align: center;
+	}
+
+	.section-heading-left {
+		margin-left: 0;
+		text-align: left;
+	}
+
+	.section-heading h2,
+	.highlight-panel h2 {
+		max-width: 14ch;
+	}
+
+	.section-heading p {
+		margin: 16px auto 0;
+		max-width: 62ch;
+	}
+
+	.services-grid {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+
+	.service-card {
+		padding: 24px;
+		border-radius: var(--radius-lg);
+		background: rgba(255, 255, 255, 0.86);
+		border: 1px solid rgba(24, 82, 111, 0.08);
+	}
+
+	.service-top {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		margin-bottom: 18px;
+	}
+
+	.service-number {
+		padding: 8px 12px;
+		background: rgba(25, 183, 199, 0.1);
+		color: var(--primary-dark);
+	}
+
+	.service-icon {
+		width: 42px;
+		height: 42px;
+		border-radius: 14px;
+		background:
+			radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.94), transparent 32%),
+			linear-gradient(135deg, rgba(25, 183, 199, 0.18), rgba(91, 211, 223, 0.58));
+	}
+
+	.service-card h3 {
+		color: var(--deep);
+	}
+
+	.service-card p {
+		margin-top: 12px;
+	}
+
+	.highlight-grid {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+		align-items: start;
+	}
+
+	.highlight-panel {
+		padding: 34px;
+		border-radius: var(--radius-xl);
+		background: linear-gradient(135deg, #ffffff, #f2fbfd);
+		border: 1px solid rgba(24, 82, 111, 0.08);
+	}
+
+	.highlight-panel p {
+		margin-top: 18px;
+		max-width: 60ch;
+	}
+
+	.benefit-stack {
+		display: grid;
+		gap: 16px;
+	}
+
+	.benefit-card {
+		padding: 24px;
+		border-radius: var(--radius-lg);
+		background: linear-gradient(180deg, #0f8fa0, #116b84);
+		color: #fff;
+	}
+
+	.benefit-card strong {
+		font-size: 1.15rem;
+	}
+
+	.benefit-card p {
+		margin: 10px 0 0;
+		color: rgba(255, 255, 255, 0.82);
+		line-height: 1.7;
+	}
+
+	.process-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.process-card {
+		padding: 26px;
+		border-radius: var(--radius-lg);
+		background: rgba(255, 255, 255, 0.86);
+		border: 1px solid rgba(24, 82, 111, 0.08);
+	}
+
+	.process-index {
+		padding: 8px 12px;
+		background: rgba(25, 183, 199, 0.1);
+		color: var(--primary-dark);
+	}
+
+	.process-card h3 {
+		margin-top: 16px;
+		color: var(--deep);
+	}
+
+	.process-card p {
+		margin-top: 12px;
+	}
+
+	.contact-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.contact-card {
+		padding: 30px;
+		border-radius: var(--radius-xl);
+		background: rgba(255, 255, 255, 0.9);
+		border: 1px solid rgba(24, 82, 111, 0.08);
+	}
+
+	.contact-card h3 {
+		margin-bottom: 16px;
+		color: var(--deep);
+	}
+
+	.contact-card p {
+		margin: 0 0 10px;
+	}
+
+	.contact-card-accent {
+		background: linear-gradient(135deg, #153746, #0f6074);
+		color: #fff;
+	}
+
+	.contact-card-accent .eyebrow,
+	.contact-card-accent p {
+		color: rgba(255, 255, 255, 0.82);
+	}
+
+	.contact-card-accent h3 {
+		color: #fff;
+	}
+
+	.map-section {
+		padding-top: 0;
+	}
+
+	.map-frame,
+	.map-placeholder {
+		width: 100%;
+		min-height: 420px;
+		border-radius: var(--radius-xl);
+	}
+
+	.map-frame {
+		background: #fff;
+	}
+
+	.map-placeholder {
+		display: grid;
+		place-items: center;
+		padding: 24px;
+		text-align: center;
+		background: rgba(255, 255, 255, 0.88);
+		border: 1px dashed rgba(24, 82, 111, 0.14);
+	}
+
+	@media (max-width: 1080px) {
+		.hero-grid,
+		.highlight-grid,
+		.contact-grid,
+		.services-grid,
+		.process-grid,
+		.stats-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.services-grid,
+		.stats-grid,
+		.process-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.hero-notes {
+			grid-template-columns: 1fr;
+		}
+
+		h1 {
+			max-width: 12ch;
+			font-size: clamp(2.9rem, 9vw, 4.8rem);
+		}
+	}
+
+	@media (max-width: 780px) {
+		.nav-row,
+		.nav-actions {
+			flex-direction: column;
+			align-items: stretch;
+		}
+
+		.social-pills {
+			justify-content: center;
+		}
+
+		.brand {
+			justify-content: center;
+		}
+
+		.services-grid,
+		.stats-grid,
+		.process-grid,
+		.contact-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.info-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	@media (max-width: 640px) {
+		.container {
+			width: min(100vw - 24px, 1180px);
+		}
+
+		.hero-section,
+		main section {
+			padding: 68px 0;
+		}
+
+		.hero-section {
+			padding-top: 4px;
+		}
+
+		.btn,
+		.btn-large,
+		.btn-full {
+			width: 100%;
+		}
+
+		.hero-card,
+		.contact-card,
+		.stat-card,
+		.service-card,
+		.highlight-panel,
+		.benefit-card,
+		.process-card,
+		.map-placeholder,
+		.map-frame {
+			border-radius: 24px;
+		}
+	}
+</style>
